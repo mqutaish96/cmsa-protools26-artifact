@@ -1,184 +1,53 @@
-# Artifact Description Appendix
+# Artifact Description
 
-## Paper information
+## Overview of Contributions and Artifacts
 
-- **Title:** A Heuristic Based Cache Miss Classifier
-- **Authors:** Mo'ath Qutaish, David Abramson, Chao Jin, Bronis R. de Supinski,
-  and Jeffrey K. Hollingsworth
-- **Venue:** ProTools 2026
-- **Artifact version:** 1.0.0
-- **Artifact repository:**
-  <https://github.com/mqutaish96/cmsa-protools26-artifact>
-- **Immutable release:**
-  <https://github.com/mqutaish96/cmsa-protools26-artifact/releases/tag/v1.0.0>
-- **Augmented Cachegrind dependency:**
-  <https://github.com/mqutaish96/augmented-cachegrind-cmsa/tree/cmsa-counter-stream>
-- **Support:**
-  <https://github.com/mqutaish96/cmsa-protools26-artifact/issues> or
-  `m.qutaish@uq.edu.au`
+### Paper's Main Contributions
 
-The artifact is a standalone paper package. It does not share a Git history
-with the larger CMSA GUI repository.
+1. **Five-signal cache-miss classification.** CMSA combines Set Coverage,
+   Footprint Ratio, Set Overfill, Set Coefficient of Variation, and
+   Miss-Stream Distance. Each signal is mapped to signed evidence in
+   `[-1,+1]`, and the five values are combined using an arithmetic mean.
+2. **Streaming counter-period analysis.** The augmented collector summarizes
+   consecutive groups of `K` D1 misses using fixed-size counters and tables,
+   so its analysis state does not grow with execution length.
+3. **Data-centric attribution.** CMSA reports classifications at program and
+   named data-object scopes. Optional shadow-cache labels are generated in a
+   separate evaluation pass and never enter signal calculation or prediction.
+4. **Evaluation evidence.** The artifact supplies the program-level,
+   data-object, signal-robustness, and runtime values reported in the paper.
 
-## 1. Artifact overview
+### Computational Artifacts
 
-The paper presents an explainable cache-miss classifier that combines five
-signals: Set Coverage, Footprint Ratio, Set Overfill, Set Coefficient of
-Variation, and Miss-Stream Distance. Each signal is mapped to signed evidence
-in `[-1,+1]`, and the five values are combined using an equal arithmetic mean.
-Positive results support capacity-like behaviour and negative results support
-conflict-like behaviour.
+| Artifact | Purpose | Contributions supported |
+|---|---|---|
+| **A1. CMSA ProTools 2026 artifact** | Analysis code, compact runner, benchmark sources, reference-result tables, and verification scripts | 1-4 |
+| **A2. Augmented Cachegrind** | Produces fixed-size counter records and, when requested, independent shadow-cache labels | 2-4 |
 
-The artifact supports the paper through two complementary paths:
+**A1 repository:**
+<https://github.com/mqutaish96/cmsa-protools26-artifact>
 
-1. **Executable compact runner.** The runner compiles the supplied
-   microbenchmarks and Himeno variants, consumes the augmented Cachegrind
-   counter stream, calculates the five signals, and writes program and
-   data-object summaries. Ground truth is optional and runs in a separate
-   post-prediction pass.
-2. **Frozen paper evidence.** Compact CSV files retain the numerical values
-   used by the paper: 12 program classifications, 48 data-object scope totals,
-   signal-set ablation values, representative object results, and runtime
-   overhead. These files avoid distributing large raw traces.
+**A1 release:**
+<https://github.com/mqutaish96/cmsa-protools26-artifact/releases/tag/v1.0.1>
 
-The complete GUI, recommendation engine, exploratory plots, and raw per-miss
-traces are deliberately excluded because they are not required to validate the
-paper's classification claims.
-
-## 2. Contributions supported
-
-| Contribution | Artifact evidence |
-|---|---|
-| Five-signal classifier | `analysis.py`, counter CSVs, and the ablation summaries |
-| Counter-period streaming | `paper_runner.py`, compressed counter outputs, and `Manifest.json` |
-| Program and data-object attribution | `Program.csv`, `DataObjects.csv`, and frozen scope totals |
-| Independent evaluation | Separate model-only and GT-enabled passes, plus post-prediction agreement columns |
-| Runtime characterization | Separate baseline Cachegrind, model-only, and model-plus-GT timing fields |
-
-Source-line attribution is part of the full CMSA tool, but the paper's headline
-evaluation counts are at program and data-object scopes. The compact artifact
-therefore does not export source-line tables.
-
-## 3. Claims and expected results
-
-The frozen evidence verifies the following paper statements:
-
-1. CMSA agrees with the reference family for all 12 evaluated program
-   configurations.
-2. CMSA agrees for all 48 binary-evaluable named data-object scopes: 29
-   capacity and 19 conflict.
-3. The complete five-signal model has 100.0% program-level agreement; the
-   three-signal baseline has 75.0%, and the five leave-one-out four-signal
-   variants have a 91.7% mean with a 75.0%-100.0% range.
-4. Matrix multiplication is the capacity endpoint, the set-aliasing
-   microbenchmark is the conflict endpoint, default Himeno is conflict-like,
-   and the evaluated padded/AoS Himeno layouts are capacity-like.
-5. The original operational CMSA evaluation, with ground truth disabled,
-   required 2.32 times baseline Cachegrind runtime, corresponding to 131.7%
-   additional overhead.
-
-The CIG value in the paper is a cross-paper runtime comparison only. Each
-factor is normalized to its own Cachegrind baseline; identical workloads or
-classification accuracy are not implied.
-
-## 4. Ground-truth separation
-
-The model-only execution always uses `--d1-ground-truth=no`. If independent
-ground truth is requested, the runner performs a second execution with the
-shadow-cache oracle enabled. GT columns from the second pass are joined only
-after the model predictions exist. GT labels are not used in counter
-construction, signal mapping, arithmetic averaging, or classification.
-
-The artifact reports these timings separately:
-
-- `model_only_seconds`: the operational signal model, with GT disabled; and
-- `model_plus_gt_seconds`: the separate evaluation run including the oracle.
-
-The latter is not the operational predictor overhead.
-
-## 5. Artifact contents
-
-| Path | Purpose |
-|---|---|
-| `analysis.py` | Online reducer, signal mappings, and equal-mean classifier |
-| `paper_runner.py` | Build, timing, FIFO, model/GT passes, and compact export |
-| `paper_experiments.json` | Frozen cache geometry and 12 configurations |
-| `benchmarks/` | Matrix multiplication, conflict, and Himeno layout sources |
-| `reference_results/` | Frozen numerical values reported in the paper |
-| `verify_reference_results.py` | Fast consistency check for paper totals |
-| `validate_results.py` | Schema and consistency checks for a fresh run |
-| `CITATION.cff` | Artifact and paper citation metadata |
-
-Generated `results/`, virtual environments, binaries, and raw traces are
-ignored by Git.
-
-## 6. Hardware and software requirements
-
-### Tested environment
-
-- Windows 11 build 26200 with WSL2;
-- Ubuntu 26.04 LTS in WSL;
-- Intel Core i5-11600K (6 cores, 12 hardware threads);
-- approximately 7.7 GiB memory assigned to WSL;
-- Python 3.12.13;
-- GCC 15.2.0; and
-- augmented Valgrind/Cachegrind 3.23.0.
-
-### Minimum practical environment
-
-- Windows 10/11 with WSL2;
-- an x86-64 CPU with at least 4 cores;
-- 16 GiB host RAM recommended;
-- 20 GiB free storage for setup and compact runs;
-- Python 3.10 or later on Windows;
-- NumPy 1.24 or later and Pandas 2.0 or later;
-- GCC, GNU Make, and OpenMP support in WSL; and
-- the augmented Cachegrind build linked above.
-
-No GPU, accelerator, or external scientific dataset is required. Counter mode
-is the intended path and does not retain large per-miss trace files.
-
-## 7. Installation
-
-Clone the standalone artifact and select the frozen release:
-
-```powershell
-git clone https://github.com/mqutaish96/cmsa-protools26-artifact.git
-cd cmsa-protools26-artifact
-git checkout v1.0.0
-```
-
-Create the Python environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Build the augmented Cachegrind implementation by following:
-
+**A2 repository:**
 <https://github.com/mqutaish96/augmented-cachegrind-cmsa/tree/cmsa-counter-stream>
 
-The required options are:
+## Artifact Identification
 
-```text
---d1-trace=counter
---d1-counter-size=<misses>
---d1-ground-truth=yes|no
---d1-trace-file=<path>
-```
+### A1. CMSA ProTools 2026 Artifact
 
-## 8. Evaluation workflow
+#### Relationship to Contributions
 
-### 8.1 Verify the frozen paper values
+A1 contains the five-signal implementation, the 12 paper configurations,
+benchmark source code, compact reference-result CSV files, and scripts for
+checking reference or newly generated results. It supports the paper's
+classification, data-object attribution, robustness, and overhead results.
+The larger exploratory GUI and raw per-miss traces are intentionally excluded.
 
-```powershell
-python verify_reference_results.py
-```
+#### Expected Results
 
-Expected output:
+Running `python verify_reference_results.py` should report:
 
 ```text
 VALID
@@ -188,108 +57,99 @@ Complete five-signal model: 100.0% program-level agreement
 Paper operational timing: 2.32x baseline Cachegrind (GT disabled)
 ```
 
-Expected time: less than one minute. This task requires no Cachegrind build.
+A fresh execution produces compact program, data-object, counter-period, and
+timing tables. Timing values may vary by host, but model-only and
+ground-truth-enabled runtimes remain separate. Ground-truth fields are absent
+unless explicitly requested.
 
-### 8.2 Check the executable experiment manifest
+#### Expected Reproduction Time
 
-```powershell
-python paper_runner.py --dry-run
-```
+- Reference-result verification: less than one minute.
+- Manifest dry run: less than one minute.
+- One fresh smoke configuration: approximately 5-30 minutes.
+- Complete 12-configuration execution: several hours, depending on hardware;
+  enabling ground truth substantially increases runtime.
 
-Expected result: the runner lists 12 configurations and their exact compile and
-execution commands. No benchmark is run.
+#### Artifact Inputs
 
-### 8.3 Run a model-only smoke test
+**Hardware.** An x86-64 Windows 10/11 system with WSL2 is required for the
+supplied runner. At least 16 GiB of memory and 20 GiB of free storage are
+recommended for fresh experiments. Reference-result verification requires
+only Python and negligible additional storage.
 
-```powershell
-python paper_runner.py `
-  --valgrind "C:\path\to\augmented-valgrind\vg-in-place" `
-  --only MatMul `
-  --gt no `
-  --warmups 0 `
-  --reference-repetitions 1
-```
+**Software.** Python 3.10 or later, NumPy 1.24 or later, Pandas 2.0 or later,
+WSL2, GCC, GNU Make, OpenMP, and A2. The evaluated A2 implementation is based
+on Valgrind/Cachegrind 3.23.0 and supports `--d1-trace=counter`,
+`--d1-counter-size`, `--d1-ground-truth`, and `--d1-trace-file`.
 
-Expected result: a timestamped `results/` directory containing `Program.csv`,
-`DataObjects.csv`, `Timing.csv`, a compressed counter file, and
-`Manifest.json`. The MatMul program classification should be capacity-like.
+**Datasets and program inputs.** No external dataset is required. A1 includes
+the matrix-multiplication and set-conflict microbenchmarks, four Himeno source
+layouts, the 12-configuration manifest, and compact reference-result CSV
+files. Large raw traces are neither included nor required.
 
-### 8.4 Run independent evaluation
+**Installation and deployment.** Clone or download the A1 release, install
+`requirements.txt`, and build A2 using its repository instructions. Detailed
+commands and path examples are provided in A1's `README.md`.
 
-```powershell
-python paper_runner.py `
-  --valgrind "C:\path\to\augmented-valgrind\vg-in-place" `
-  --only MatMul `
-  --gt yes `
-  --warmups 0 `
-  --reference-repetitions 1
-```
+#### Artifact Computational Workflow
 
-Expected result: the model prediction remains the result of the GT-disabled
-pass, and additional GT/agreement columns are populated from the second pass.
+1. Run `python verify_reference_results.py` to check the numerical evidence
+   used in the paper without executing Cachegrind.
+2. Run `python paper_runner.py --dry-run` to inspect the 12 configured
+   benchmark commands and cache parameters.
+3. For a fresh experiment, run `paper_runner.py` with the A2 executable. The
+   model-only path uses `--gt no`, streams counter records into CMSA, and
+   produces predictions without shadow-cache labels.
+4. Optionally repeat with `--gt yes`. A separate Cachegrind pass produces
+   reference labels, which are joined with the already computed predictions
+   only for post-prediction evaluation.
+5. Run `validate_results.py` on the generated output directory.
 
-### 8.5 Run all configured workloads
+The paper configuration is 64 L1D sets, 12 ways, 64-byte lines, 768 cache
+lines, and `K=1000` misses per non-overlapping counter period. The 12
+configurations comprise matrix multiplication, the conflict microbenchmark,
+and ten Himeno layout/size combinations.
 
-Model only:
+#### Artifact Outputs
 
-```powershell
-python paper_runner.py `
-  --valgrind "C:\path\to\augmented-valgrind\vg-in-place" `
-  --gt no
-```
+- `Program.csv`: one row per benchmark configuration with raw and signed
+  signals, CMSA prediction, optional reference label, and timing fields.
+- `DataObjects.csv`: named-object signals, predictions, mapping coverage,
+  reliability fields, and optional reference labels.
+- `Timing.csv`: baseline Cachegrind, model-only, and optional model-plus-GT
+  timing trials.
+- `Counters/*.csv.gz`: compressed counter-period values and classifications.
+- `Manifest.json`: configuration, hashes, run state, and exclusions.
+- `reference_results/*.csv`: compact values used to audit the paper's reported
+  totals without retaining raw traces.
 
-With the optional oracle:
+Fresh data-object rows disclose `counter_coverage`, `scope_basis`,
+`global_fallback_used`, and `prediction_reliability`. A row using a global
+fallback is mapped to a named object but does not represent an independent
+per-object counter history.
 
-```powershell
-python paper_runner.py `
-  --valgrind "C:\path\to\augmented-valgrind\vg-in-place" `
-  --gt yes
-```
+### A2. Augmented Cachegrind
 
-Full regeneration can take several hours and is host dependent. GT-enabled
-execution is substantially more expensive. The fast frozen-evidence check is
-sufficient to audit the numerical values printed in the paper.
+#### Relationship to Contributions
 
-### 8.6 Validate a fresh run
+A2 observes D1 accesses, maintains counter-period state, and emits fixed-size
+binary records consumed by A1. When ground truth is enabled, its independent
+infinite and fully associative shadow caches provide evaluation labels only.
 
-```powershell
-python validate_results.py results\paper_run_YYYYMMDD_HHMMSS
-```
+#### Expected Results and Outputs
 
-The validator checks required schemas, configuration completion, counter
-files, optional GT consistency, and the absence of recommendation/stride
-exports.
+In model-only mode, A2 emits counter records without ground-truth labels. In
+evaluation mode, it additionally emits reference miss-type information. A1
+consumes these records online; A2 does not need to retain a raw per-miss trace.
 
-## 9. Frozen experiment definition
+#### Expected Reproduction Time and Inputs
 
-The evaluated L1D geometry is:
+Building A2 typically takes 30-90 minutes. Its hardware and software inputs
+are the same as those listed for A1. Build and invocation instructions are in
+the A2 repository and A1 `README.md`.
 
-- 64 sets;
-- 12 ways;
-- 64-byte lines;
-- 768 cache lines (48 KiB); and
-- non-overlapping counter periods of `K = 1000` D1 misses.
+## Support
 
-The 12 configurations are Matrix multiplication (`N=128`), the controlled
-set-aliasing conflict benchmark, and ten Himeno cases: Base S/M/L, Padded
-S/M/L, AoS S/M/L, and AoS+Padded S. S and M use 10 iterations and L uses 1.
-
-## 10. Data-object limitation and interpretation
-
-Counter mode retains stratified addresses for object attribution. A fresh
-`DataObjects.csv` row can use a disclosed global-joint fallback when exact
-object counter-period coverage is unavailable. Reviewers should inspect
-`counter_coverage`, `scope_basis`, `global_fallback_used`, and
-`prediction_reliability`.
-
-A fallback row is mapped to a named object, but its five-signal context is not
-an independent per-object history. The tracked 48-scope values are frozen
-aggregates from the full paper evaluation. A fallback-heavy smoke run should
-not be substituted for those results without reporting the fallback.
-
-## 11. Reuse and contact
-
-The artifact is provided for review and reproducibility. See
-`LICENSE-NOTICE.md` for current reuse terms and `CITATION.cff` for citation
-metadata. Questions may be filed publicly in the artifact repository or sent
-to `m.qutaish@uq.edu.au`.
+Questions and reproducibility reports may be submitted at
+<https://github.com/mqutaish96/cmsa-protools26-artifact/issues> or sent to
+Mo'ath Qutaish at `m.qutaish@uq.edu.au`.

@@ -1,4 +1,4 @@
-# Frozen paper-result summaries
+# Paper-result summaries
 
 These compact CSV files are the numerical values reported by the submitted
 paper, *A Heuristic Based Cache Miss Classifier*. They are included so that

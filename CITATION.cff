@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the associated ProTools 2026 paper."
 title: "CMSA ProTools 2026 Artifact"
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-08-11
 repository-code: "https://github.com/mqutaish96/cmsa-protools26-artifact"
 authors:

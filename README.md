@@ -8,7 +8,8 @@ larger Tkinter research tool:
 - full CMSA tool: <https://github.com/mqutaish96/cache-miss-signal-analyzer>
 - augmented Cachegrind: <https://github.com/mqutaish96/augmented-cachegrind-cmsa/tree/cmsa-counter-stream>
 
-Release `v1.0.0` is the frozen artifact associated with the submitted paper.
+Release `v1.0.1` identifies the artifact version associated with the submitted
+paper.
 
 ## What is included
 
@@ -16,7 +17,7 @@ Release `v1.0.0` is the frozen artifact associated with the submitted paper.
   classifier used by the paper runner;
 - `paper_runner.py`: compilation, timing, FIFO collection, optional GT pass,
   and compact CSV export;
-- `paper_experiments.json`: the 12 frozen paper configurations;
+- `paper_experiments.json`: the 12 paper configurations;
 - `benchmarks/`: matrix multiplication, set-conflict, and four Himeno layout
   variants required by the manifest;
 - `reference_results/`: compact numerical values reported in the paper;
@@ -100,7 +101,7 @@ Complete five-signal model: 100.0% program-level agreement
 Paper operational timing: 2.32x baseline Cachegrind (GT disabled)
 ```
 
-The tracked CSV files are frozen aggregates from the full paper evaluation.
+The tracked CSV files are reference aggregates from the full paper evaluation.
 They are not overwritten by a fresh run.
 
 ## Check the experiment manifest
@@ -111,7 +112,7 @@ List all 12 configurations and exact commands without executing them:
 python paper_runner.py --dry-run
 ```
 
-The frozen set is matrix multiplication, the conflict microbenchmark, and ten
+The evaluated set is matrix multiplication, the conflict microbenchmark, and ten
 Himeno configurations: Base S/M/L, Padded S/M/L, AoS S/M/L, and AoS+Padded S.
 S and M use 10 iterations; L uses 1 iteration.
 
@@ -179,10 +180,10 @@ inspect these columns before presenting a fresh object-level result:
 
 A row using the global fallback is still mapped to a named object, but its
 five-signal context is not an independent per-object counter history. The 48
-paper data-object results in `reference_results/` are the frozen evaluated
+paper data-object results in `reference_results/` are the evaluated
 scope totals; a fresh fallback-heavy smoke run must not silently replace them.
 
-## Frozen cache geometry
+## Paper cache geometry
 
 - 64 L1D sets;
 - 12 ways;
