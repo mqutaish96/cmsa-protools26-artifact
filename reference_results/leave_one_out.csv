@@ -1,0 +1,6 @@
+omitted_signal,agreement_pct,mean_abs_score_change,max_abs_score_change
+Set Coverage,75.0,0.071,0.192
+Footprint Ratio,100.0,0.056,0.116
+Set Overfill,100.0,0.029,0.069
+SetCV,83.3,0.053,0.117
+Miss Distance,100.0,0.097,0.311

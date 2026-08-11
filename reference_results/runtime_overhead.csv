@@ -1,0 +1,3 @@
+system,cachegrind_relative_runtime_x,additional_overhead_pct,ground_truth_during_measurement,scope,note
+CMSA,2.32,131.7,no,Original paper evaluation,"Operational model-only result reported by the paper"
+CIG extension,5.82,481.8,not applicable,Published comparison,"Derived from the comparison paper; workloads and accuracy are not normalized"

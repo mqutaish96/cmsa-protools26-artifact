@@ -1,0 +1,6 @@
+workload,scope,reference_family,cmsa_family,agreement
+Matrix multiplication,B,capacity,capacity,1
+Conflict microbenchmark,array_storage,conflict,conflict,1
+Himeno default,"a, b",conflict,conflict,1
+Himeno padded,a,capacity,capacity,1
+Himeno AoS,pack,capacity,capacity,1

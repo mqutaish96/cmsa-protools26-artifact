@@ -1,0 +1,4 @@
+signal_configuration,combined_accuracy_pct,minimum_pct,maximum_pct
+Three signals: SetCov + Footprint + MissDist,75.0,75.0,75.0
+Four-signal leave-one-out mean,91.7,75.0,100.0
+Complete five-signal model,100.0,100.0,100.0

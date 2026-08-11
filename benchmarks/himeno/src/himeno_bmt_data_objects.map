@@ -1,0 +1,10 @@
+# Data object map for Himeno benchmark
+# variant=bmt
+# Format: DATA_OBJECT name=<name> kind=<kind> index=<component> base=<hex> size=<bytes> elem_size=<bytes>
+DATA_OBJECT name=p kind=matrix index=-1 base=0x78c912fff010 size=2097152 elem_size=4
+DATA_OBJECT name=bnd kind=matrix index=-1 base=0x78c912dfe010 size=2097152 elem_size=4
+DATA_OBJECT name=wrk1 kind=matrix index=-1 base=0x78c912bfd010 size=2097152 elem_size=4
+DATA_OBJECT name=wrk2 kind=matrix index=-1 base=0x78c9129fc010 size=2097152 elem_size=4
+DATA_OBJECT name=a kind=matrix index=-1 base=0x78c9121fb010 size=8388608 elem_size=4
+DATA_OBJECT name=b kind=matrix index=-1 base=0x78c911bfa010 size=6291456 elem_size=4
+DATA_OBJECT name=c kind=matrix index=-1 base=0x78c9115f9010 size=6291456 elem_size=4

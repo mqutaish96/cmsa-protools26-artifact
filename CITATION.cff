@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the associated ProTools 2026 paper."
+title: "CMSA ProTools 2026 Artifact"
+type: software
+version: 1.0.0
+date-released: 2026-08-11
+repository-code: "https://github.com/mqutaish96/cmsa-protools26-artifact"
+authors:
+  - family-names: Qutaish
+    given-names: "Mo'ath"
+    email: m.qutaish@uq.edu.au
+    affiliation: "The University of Queensland"
+  - family-names: Abramson
+    given-names: David
+  - family-names: Jin
+    given-names: Chao
+  - family-names: de Supinski
+    given-names: "Bronis R."
+  - family-names: Hollingsworth
+    given-names: "Jeffrey K."
+preferred-citation:
+  type: conference-paper
+  title: "A Heuristic Based Cache Miss Classifier"
+  authors:
+    - family-names: Qutaish
+      given-names: "Mo'ath"
+    - family-names: Abramson
+      given-names: David
+    - family-names: Jin
+      given-names: Chao
+    - family-names: de Supinski
+      given-names: "Bronis R."
+    - family-names: Hollingsworth
+      given-names: "Jeffrey K."
+  year: 2026
+  conference:
+    name: "ProTools 2026"

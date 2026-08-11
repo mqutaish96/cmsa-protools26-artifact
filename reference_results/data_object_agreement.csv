@@ -1,0 +1,13 @@
+run_id,reference_family,evaluated_objects,correct_objects,agreement_pct
+MatMul,capacity,3,3,100.0
+Conflict,conflict,2,2,100.0
+Base-S,conflict,7,7,100.0
+Base-M,conflict,7,7,100.0
+Base-L,conflict,3,3,100.0
+Pad-S,capacity,6,6,100.0
+Pad-M,capacity,6,6,100.0
+Pad-L,capacity,2,2,100.0
+AoS-S,capacity,3,3,100.0
+AoS-M,capacity,3,3,100.0
+AoS-L,capacity,3,3,100.0
+AoS-Pad-S,capacity,3,3,100.0

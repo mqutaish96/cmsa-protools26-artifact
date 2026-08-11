@@ -1,0 +1,13 @@
+run_id,benchmark,variant,problem_size,reference_family,cmsa_family,agreement
+MatMul,Matrix multiplication,Naive,N=128,capacity,capacity,1
+Conflict,Conflict microbenchmark,Set aliasing,,conflict,conflict,1
+Base-S,Himeno,Base,S,conflict,conflict,1
+Base-M,Himeno,Base,M,conflict,conflict,1
+Base-L,Himeno,Base,L,conflict,conflict,1
+Pad-S,Himeno,Padded,S,capacity,capacity,1
+Pad-M,Himeno,Padded,M,capacity,capacity,1
+Pad-L,Himeno,Padded,L,capacity,capacity,1
+AoS-S,Himeno,AoS,S,capacity,capacity,1
+AoS-M,Himeno,AoS,M,capacity,capacity,1
+AoS-L,Himeno,AoS,L,capacity,capacity,1
+AoS-Pad-S,Himeno,AoS+Padded,S,capacity,capacity,1

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+results/
+env/
+.venv/
+venv/
+*.log
+benchmarks/himeno/bin/
+benchmarks/himeno/obj/
+benchmarks/multi/mult
+benchmarks/conflict/conflict
+data_objects.map
+cachegrind.out.*
